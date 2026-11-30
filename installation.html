@@ -21,23 +21,32 @@
 <div class="crumb">/<span>🛠️ Installation</span></div>
 <section id="installation">
  <h1>🛠️ Installation</h1>
- <p>Install these with your package manager: git, make, a C compiler, wayland, wayland-protocols, libinput, libxkbcommon, libdrm, pixman, fontconfig, freetype and zlib.</p>
+ <div class="wrap"><pre><code>curl -fsSL https://raw.githubusercontent.com/luwm-wm/luwm/master/install.sh | sh</code></pre></div>
+ <p>Then run <code>startw</code> from a TTY.</p>
+ <h2 id="by-hand">By hand</h2>
+ <p>Install git, make, a C compiler, wayland, wayland-protocols, libinput, libxkbcommon, libdrm, pixman, fontconfig, freetype and zlib with your package manager.</p>
  <h3>Get the sources</h3>
  <div class="wrap"><pre><code>git clone https://github.com/michaelforney/wld
 git clone https://github.com/hmc-lib/hmc
 git clone https://github.com/luwm-wm/luwm</code></pre></div>
  <h3>Build wld</h3>
- <div class="wrap"><pre><code>cd wld &amp;&amp; make &amp;&amp; sudo make install &amp;&amp; cd ..</code></pre></div>
+ <div class="wrap"><pre><code>cd wld
+make PREFIX=/usr ENABLE_INTEL=0 ENABLE_NOUVEAU=0
+sudo make PREFIX=/usr ENABLE_INTEL=0 ENABLE_NOUVEAU=0 install
+cd ..</code></pre></div>
  <h3>Build hmc</h3>
- <div class="wrap"><pre><code>cd hmc &amp;&amp; make ENABLE_XWAYLAND=0 &amp;&amp; sudo make install &amp;&amp; cd ..</code></pre></div>
+ <div class="wrap"><pre><code>cd hmc
+make PREFIX=/usr ENABLE_XWAYLAND=0
+sudo make PREFIX=/usr ENABLE_XWAYLAND=0 install
+cd ..</code></pre></div>
  <h3>Build luwm</h3>
  <div class="wrap"><pre><code>cd luwm
 make &amp;&amp; sudo make install
 cc -Os -o png tools/png.c -lz
-sudo install -m755 png tools/startw tools/setwall tools/snap /usr/local/bin</code></pre></div>
+sudo install -m755 png tools/startw tools/setwall tools/snap /usr/bin</code></pre></div>
  <h3>Start it</h3>
  <div class="wrap"><pre><code>startw</code></pre></div>
- <p>luwm builds against the hmc tree next to it, so rebuild luwm whenever you update hmc.</p>
+ <p>Rebuild luwm whenever you update hmc.</p>
 </section>
 <div class="pn"><a href="index.html"><small>Previous</small>🚀 Getting Started</a><a class="n" href="keymaps.html"><small>Next</small>⌨️ Keymaps</a></div>
 </main>
