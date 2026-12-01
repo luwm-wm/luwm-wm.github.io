@@ -44,7 +44,7 @@
 
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const kb=k=>k.split(" + ").map(p=>/drag|click/.test(p)?esc(p):"<kbd>"+esc(p)+"</kbd>").join(" + ");
-const K={"k-win":[["super + return","Terminal"],["super + d","Launcher"],["super + q","Close window"],["super + f","Toggle fullscreen"],["super + tab","Raise the bottom window"],["super + grave","Lower the focused window"],["super + shift + q","Quit luwm"]],
+const K={"k-win":[["super + return","Terminal"],["super + d","Launcher"],["super + q","Close window"],["super + f","Toggle fullscreen"],["super + space","Tile or float the window"],["super + tab","Raise the bottom window"],["super + grave","Lower the focused window"],["super + shift + q","Quit luwm"]],
 "k-ws":[["super + 1–4","Go to workspace"],["super + shift + 1–4","Move window to workspace"]],
 "k-mouse":[["super + left drag","Move"],["super + right drag","Resize"],["super + middle click","Lower the window"]]};
 for(const id in K)document.getElementById(id).innerHTML=K[id].map(([k,a])=>"<tr><td>"+kb(k)+"</td><td>"+esc(a)+"</td></tr>").join("");
