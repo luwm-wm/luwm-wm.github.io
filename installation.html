@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header>
@@ -63,6 +63,15 @@ sudo install -m755 png tools/startw tools/setwall tools/snap /usr/bin</code></pr
 
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const kb=k=>k.split(" + ").map(p=>/drag|click/.test(p)?esc(p):"<kbd>"+esc(p)+"</kbd>").join(" + ");
+for(const c of document.querySelectorAll("pre code")){
+ const t=c.textContent;let o="",i=0;
+ const R=/(--[^\n]*|#(?![0-9a-fA-F]{6}")[^\n]*)|("[^"\n]*"|'[^'\n]*')|\b(function|end|local|for|do|in|if|then|else|return|case|esac|exec)\b|\b(luwm)\.(\w+)|\b(\d+%?)\b/g;let m;
+ while((m=R.exec(t))){o+=esc(t.slice(i,m.index));
+  if(m[1])o+='<span class="c">'+esc(m[1])+'</span>';else if(m[2])o+='<span class="s">'+esc(m[2])+'</span>';
+  else if(m[3])o+='<span class="k">'+m[3]+'</span>';else if(m[4])o+='<span class="l">luwm</span>.<span class="f">'+m[5]+'</span>';
+  else o+='<span class="n">'+m[6]+'</span>';i=R.lastIndex}
+ c.innerHTML=o+esc(t.slice(i));
+}
 for(const w of document.querySelectorAll(".wrap")){
  const b=document.createElement("button");b.className="cp";b.type="button";b.setAttribute("aria-label","Copy");b.title="Copy";
  const I='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="12" height="16" rx="2"/><path d="M16 4V3a1 1 0 0 0-1-1H6a2 2 0 0 0-2 2v13a1 1 0 0 0 1 1h3"/></svg>',O='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';b.innerHTML=I;
