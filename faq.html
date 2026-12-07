@@ -26,7 +26,14 @@
  <details><summary>Why hmc and not wlroots?</summary><p>hmc is a lot smaller, so luwm stays light.</p></details>
  <details><summary>Can I use a bar?</summary><p>Yes. waybar works, and so should any other layer-shell bar.</p></details>
  <details><summary>Why are there no title bars?</summary><p>luwm doesn't draw any. Move windows with <kbd>super</kbd> + left drag.</p></details>
- <details><summary>Can I change the modifier key?</summary><p>Yes. Change <code>MOD</code> in <code>luwm.c</code> and rebuild.</p></details>
+ <details><summary>Can I change the modifier key?</summary><p>Yes. Use <code>alt+</code> instead of <code>super+</code> in <code>config.lua</code>.</p></details>
+ <details><summary>Why Lua?</summary><p>No rebuild to change a key.</p></details>
+ <details><summary>Do I need to restart after editing the config?</summary><p>No. Save it and it applies.</p></details>
+ <details><summary>I broke my config. Now what?</summary><p>Nothing happens. The old one keeps running until you fix it.</p></details>
+ <details><summary>Can I have more than 4 workspaces?</summary><p>Yes. Bind <code>luwm.workspace(5)</code> and up to any key.</p></details>
+ <details><summary>Are there gaps?</summary><p>No.</p></details>
+ <details><summary>Does it run X11 apps?</summary><p>Only if hmc is built with XWayland.</p></details>
+ <details><summary>Does it run on the BSDs?</summary><p>There's code for FreeBSD and wscons. Linux is where it gets tested.</p></details>
 </section>
 <div class="pn"><a href="screenshots.html"><small>Previous</small>📸 Screenshots</a><a href="contributing.html"><small>Next</small>📬 Contributing</a></div>
 </main>
