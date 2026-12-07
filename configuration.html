@@ -22,51 +22,51 @@
  <h1>🔧 Configuration</h1>
  <h2 id="file-structure">📂 File Structure</h2>
  <pre><code>~/.config/luwm
-├── env
-└── keys</code></pre>
- <h2 id="env">env</h2>
- <div class="wrap"><pre><code>LUWM_BORDER=3        # border width, 0 for none
-LUWM_FOCUS=3d6fa3    # focused border colour
-LUWM_UNFOCUS=253e5b  # unfocused border colour
-TERMINAL=foot        # super + return
-MENU=dmenu_run       # super + d</code></pre></div>
- <p>Restart luwm after changing it.</p>
- <h2 id="keys">keys</h2>
- <p><kbd>super</kbd> + <kbd>x</kbd> runs it with <code>x</code>, <kbd>super</kbd> + <kbd>shift</kbd> + <kbd>x</kbd> with <code>S-x</code>. Changes apply right away.</p>
- <div class="wrap"><pre><code>case $1 in
-w)   exec firefox ;;
-S-w) exec firefox --private-window ;;
-p)   snap ~/snap-$(date +%s).png ;;
-esac</code></pre></div>
+└── config.lua</code></pre>
+ <p>Created on first start. Edits apply on save or with <kbd>super</kbd> + <kbd>shift</kbd> + <kbd>r</kbd>. If the file has an error, the previous config stays active.</p>
+ <h2 id="settings">Settings</h2>
+ <div class="wrap"><pre><code>luwm.border = 3          -- border width, 0 for none
+luwm.focus = "#9aa0bf"   -- focused border colour
+luwm.unfocus = "#2d303d" -- unfocused border colour</code></pre></div>
+ <h2 id="keys">Keys</h2>
+ <div class="wrap"><pre><code>luwm.key("super+Return", luwm.spawn("foot"))
+luwm.key("super+shift+w", luwm.spawn("firefox --private-window"))
+luwm.key("super+q", luwm.close)
+luwm.key("ctrl+alt+Delete", luwm.quit)
+luwm.key("XF86AudioMute", luwm.spawn("amixer -q set Master toggle"))</code></pre></div>
+ <h2 id="functions">Functions</h2>
+ <table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody>
+ <tr><td><code>luwm.spawn(cmd)</code></td><td>A function that runs <code>cmd</code></td></tr>
+ <tr><td><code>luwm.run(cmd)</code></td><td>Run <code>cmd</code> now</td></tr>
+ <tr><td><code>luwm.autostart(cmd)</code></td><td>Run <code>cmd</code> once, when luwm starts</td></tr>
+ <tr><td><code>luwm.close</code></td><td>Close the focused window</td></tr>
+ <tr><td><code>luwm.quit</code></td><td>Quit luwm</td></tr>
+ <tr><td><code>luwm.reload</code></td><td>Reload the config</td></tr>
+ <tr><td><code>luwm.fullscreen</code></td><td>Toggle fullscreen</td></tr>
+ <tr><td><code>luwm.tile</code></td><td>Tile or float the window</td></tr>
+ <tr><td><code>luwm.raise</code></td><td>Raise the bottom window</td></tr>
+ <tr><td><code>luwm.lower</code></td><td>Lower the focused window</td></tr>
+ <tr><td><code>luwm.workspace(n)</code></td><td>Go to workspace <code>n</code></td></tr>
+ <tr><td><code>luwm.send(n)</code></td><td>Move the window to workspace <code>n</code></td></tr>
+ </tbody></table>
  <h2 id="wallpaper">Wallpaper and screenshots</h2>
- 
  <div class="wrap"><pre><code>setwall ~/wall.png   # or a colour: setwall '#c3ced9'
 snap shot.png</code></pre></div>
+ <p>The default config has <code>luwm.autostart("setwall")</code> for the last wallpaper on startup.</p>
  <h2 id="add-your-own">➕ Add your own</h2>
  <h3>A key that runs a command</h3>
- <p>Add a line to <code>~/.config/luwm/keys</code>. It works the next time you press it.</p>
- <div class="wrap"><pre><code>case $1 in
-b) exec firefox ;;
-esac</code></pre></div>
- <h3>A key built into luwm</h3>
- <p>Add a line to <code>keys[]</code> in <code>luwm.c</code>:</p>
- <div class="wrap"><pre><code>{MOD, XKB_KEY_b, run, {.s = "exec firefox"}},</code></pre></div>
- <h3>Your own action</h3>
- <p>Open <code>luwm.c</code>, write a function, declare it and bind it. This one centers the focused window on <kbd>super</kbd> + <kbd>c</kbd>:</p>
- <div class="wrap"><pre><code>static void run(A), end(A), quit(A), show(A), mv(A), cyc(A), fs(A), center(A);
-
-{MOD, XKB_KEY_c, center, {0}},
-
-static void center(A a) {
-	if (!fc) return;
-	struct hmc_rectangle *u = &amp;fc-&gt;s-&gt;s-&gt;usable_geometry, *g = &amp;IN(fc)-&gt;view-&gt;base.geometry;
-	hmc_window_set_position(fc-&gt;w, u-&gt;x + ((int)u-&gt;width - (int)g-&gt;width) / 2,
-	                        u-&gt;y + ((int)u-&gt;height - (int)g-&gt;height) / 2);
-}</code></pre></div>
- <p>Then rebuild and restart luwm:</p>
- <div class="wrap"><pre><code>make &amp;&amp; sudo make install</code></pre></div>
+ <div class="wrap"><pre><code>luwm.key("super+b", luwm.spawn("firefox"))</code></pre></div>
+ <h3>A key that does more than one thing</h3>
+ <p>Any Lua function works. Workspace 2 and a browser on one key:</p>
+ <div class="wrap"><pre><code>luwm.key("super+w", function()
+	luwm.workspace(2)
+	luwm.run("firefox")
+end)</code></pre></div>
+ <h3>A screenshot key</h3>
+ <div class="wrap"><pre><code>luwm.key("super+p", luwm.spawn("snap ~/snap-$(date +%s).png"))</code></pre></div>
  <h3>Change the modifier</h3>
- <div class="wrap"><pre><code>#define MOD HMC_MOD_ALT</code></pre></div>
+ <p>Swap <code>super</code> for <code>alt</code> in the key names.</p>
+ <div class="wrap"><pre><code>luwm.key("alt+Return", luwm.spawn("foot"))</code></pre></div>
 </section>
 <div class="pn"><a href="keymaps.html"><small>Previous</small>⌨️ Keymaps</a><a class="n" href="screenshots.html"><small>Next</small>📸 Screenshots</a></div>
 </main>
